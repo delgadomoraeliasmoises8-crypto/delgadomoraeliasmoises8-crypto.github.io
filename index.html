@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo sobre el Fútbol</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5; /* Un gris suave */
+            color: #333;
+            display: flex; /* Usamos Flexbox para el layout principal */
+        }
+
+        header {
+            background-color: #0056b3; /* Azul más oscuro para el encabezado */
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%; /* Asegura que el header ocupe todo el ancho */
+            position: fixed; /* Fija el encabezado */
+            top: 0;
+            left: 0;
+            z-index: 1000; /* Asegura que esté por encima de otros elementos */
+        }
+
+        /* Estilos para la barra lateral (Sidebar) */
+        .sidebar {
+            width: 250px;
+            background-color: #2c3e50; /* Un azul oscuro casi negro */
+            color: white;
+            padding-top: 80px; /* Espacio para el header fijo */
+            position: fixed; /* Fija la barra lateral */
+            height: 100%;
+            overflow: auto; /* Permite scroll si el contenido es largo */
+            box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+            z-index: 900;
+        }
+
+        .sidebar a {
+            padding: 15px 20px;
+            text-decoration: none;
+            font-size: 1.1em;
+            color: white;
+            display: block;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #007bff; /* Azul vibrante al pasar el ratón */
+            color: white;
+        }
+
+        .dropdown-sidebar {
+            position: relative;
+        }
+
+        .dropdown-sidebar .dropbtn-sidebar {
+            font-size: 1.1em;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 15px 20px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+            width: 100%; /* Ocupa todo el ancho */
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .dropdown-sidebar:hover .dropbtn-sidebar {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .dropdown-content-sidebar {
+            display: none;
+            background-color: #34495e; /* Un tono más claro que el sidebar */
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .dropdown-content-sidebar a {
+            color: white;
+            padding: 12px 25px; /* Un poco más de padding para indentación */
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            font-size: 1em;
+        }
+
+        .dropdown-content-sidebar a:hover {
+            background-color: #007bff;
+        }
+
+        .dropdown-sidebar:hover .dropdown-content-sidebar {
+            display: block;
+        }
+
+        /* Contenido principal */
+        .main-content {
+            margin-left: 250px; /* Deja espacio para la barra lateral */
+            padding: 80px 20px 20px 20px; /* Espacio para el header y padding general */
+            flex-grow: 1; /* Permite que el contenido ocupe el espacio restante */
+            max-width: calc(100% - 250px); /* Ajuste del ancho máximo */
+        }
+
+        .content-section {
+            padding: 25px;
+            margin-bottom: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            line-height: 1.6;
+        }
+
+        .content-section h2 {
+            color: #0056b3; /* Azul del encabezado */
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .content-section p {
+            margin-bottom: 1em;
+        }
+
+        .content-section ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            margin-bottom: 1em;
+        }
+
+        .content-section li {
+            margin-bottom: 0.5em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        /* Pequeño ajuste para el ancho del footer si el main-content es muy estrecho */
+        body {
+            min-height: 100vh; /* Asegura que el body ocupe toda la altura de la ventana */
+            flex-direction: column; /* Cambia la dirección de flex para que el footer quede abajo */
+        }
+        .container { /* Contenedor para el sidebar y main-content */
+            display: flex;
+            flex-grow: 1;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fútbol: El Deporte Rey</h1>
+    </header>
+
+    <div class="container">
+        <div class="sidebar">
+            <a href="#inicio">Inicio</a>
+            <div class="dropdown-sidebar">
+                <button class="dropbtn-sidebar">Historia del Fútbol</button>
+                <div class="dropdown-content-sidebar">
+                    <a href="#origenes-futbol">Orígenes Antiguos</a>
+                    <a href="#futbol-moderno">Nacimiento Moderno</a>
+                    <a href="#expansión-global">Expansión Global</a>
+                    <a href="#eras-futbol">Eras Destacadas</a>
+                </div>
+            </div>
+            <div class="dropdown-sidebar">
+                <button class="dropbtn-sidebar">Reglas y Juego</button>
+                <div class="dropdown-content-sidebar">
+                    <a href="#campo-juego">Campo de Juego</a>
+                    <a href="#balon">El Balón</a>
+                    <a href="#jugadores">Jugadores y Posiciones</a>
+                    <a href="#duracion">Duración del Partido</a>
+                    <a href="#faltas-penalties">Faltas y Penaltis</a>
+                    <a href="#saques">Saques y Corners</a>
+                    <a href="#fuera-juego">Fuera de Juego</a>
+                </div>
+            </div>
+            <div class="dropdown-sidebar">
+                <button class="dropbtn-sidebar">Competiciones</button>
+                <div class="dropdown-content-sidebar">
+                    <a href="#mundiales">Copa Mundial FIFA</a>
+                    <a href="#ligas-nacionales">Ligas Nacionales</a>
+                    <a href="#copas-continentales">Copas Continentales</a>
+                    <a href="#futbol-femenino">Fútbol Femenino</a>
+                    <a href="#futbol-base">Fútbol Base</a>
+                </div>
+            </div>
+            <div class="dropdown-sidebar">
+                <button class="dropbtn-sidebar">Figuras Clave</button>
+                <div class="dropdown-content-sidebar">
+                    <a href="#jugadores-iconicos">Jugadores Icónicos</a>
+                    <a href="#entrenadores">Entrenadores Legendarios</a>
+                    <a href="#arbitros">Árbitros y VAR</a>
+                </div>
+            </div>
+            <div class="dropdown-sidebar">
+                <button class="dropbtn-sidebar">Cultura y Pasión</button>
+                <div class="dropdown-content-sidebar">
+                    <a href="#aficionados">Los Aficionados</a>
+                    <a href="#derbis">Derbis y Rivalidades</a>
+                    <a href="#canciones">Cánticos y Celebraciones</a>
+                    <a href="#impacto-social">Impacto Social</a>
+                </div>
+            </div>
+            <div class="dropdown-sidebar">
+                <button class="dropbtn-sidebar">Tácticas y Estrategias</button>
+                <div class="dropdown-content-sidebar">
+                    <a href="#sistemas-juego">Sistemas de Juego</a>
+                    <a href="#presion">Presión y Bloqueo</a>
+                    <a href="#contraataque">Contraataque</a>
+                    <a href="#futbol-total">Fútbol Total</a>
+                </div>
+            </div>
+        </div>
+
+        <main class="main-content">
+            <section id="inicio" class="content-section">
+                <h2>Bienvenido al Fascinante Mundo del Fútbol</h2>
+                <p>El fútbol, también conocido como balompié, es el deporte más popular del mundo, practicado por más de 250 millones de personas en más de 200 países y dependencias, lo que lo convierte en el deporte más jugado del planeta. Es un deporte de equipo jugado entre dos conjuntos de once jugadores cada uno y un árbitro que se ocupa de que las normas se cumplan correctamente.</p>
+                <p>El objetivo del juego es marcar más goles que el equipo contrario, impulsando el balón con cualquier parte del cuerpo excepto los brazos o las manos hacia la portería contraria. Este sitio te guiará a través de la rica historia, las reglas fundamentales, las competiciones más importantes y la inmensa cultura que rodea a este deporte global.</p>
+            </section>
+
+            <section id="origenes-futbol" class="content-section">
+                <h2>Historia del Fútbol - Orígenes Antiguos</h2>
+                <p>Aunque el fútbol moderno se originó en Inglaterra, diversas formas de juegos de pelota se han practicado en culturas antiguas. Desde el "cuju" en China (siglos III-II a.C.) hasta el "episkyros" en la Antigua Grecia y el "harpastum" en Roma, la idea de patear una pelota ha existido por milenios. Estos juegos compartían la característica común de usar los pies para controlar un objeto esférico.</p>
+            </section>
+            <section id="futbol-moderno" class="content-section">
+                <h2>Historia del Fútbol - Nacimiento del Fútbol Moderno</h2>
+                <p>El fútbol tal como lo conocemos hoy comenzó a tomar forma en las escuelas públicas inglesas durante el siglo XIX. Cada escuela tenía sus propias reglas, lo que dificultaba los partidos entre ellas. La necesidad de unificar las normas llevó a la fundación de la **Football Association (FA)** en 1863 en Londres, que codificó las primeras reglas oficiales del fútbol, separándolo del rugby.</p>
+            </section>
+            <section id="expansión-global" class="content-section">
+                <h2>Historia del Fútbol - Expansión Global</h2>
+                <p>A finales del siglo XIX y principios del XX, el fútbol se extendió rápidamente por todo el mundo, gracias a marineros, comerciantes y estudiantes británicos. Se crearon asociaciones nacionales en muchos países y se fundaron los primeros clubes. La creación de la **FIFA (Fédération Internationale de Football Association)** en 1904 marcó un hito crucial para la organización y expansión internacional del deporte.</p>
+            </section>
+            <section id="eras-futbol" class="content-section">
+                <h2>Historia del Fútbol - Eras Destacadas</h2>
+                <p>El fútbol ha tenido varias eras icónicas, cada una marcada por estilos de juego, innovaciones tácticas y la emergencia de leyendas:</p>
+                <ul>
+                    <li>**Era del "Fútbol Champagne" (Años 50):** Con el dominio de Hungría y Brasil.</li>
+                    <li>**Fútbol Total (Años 70):** Liderado por la selección de Holanda y el Ajax, revolucionando la flexibilidad táctica.</li>
+                    <li>**Dominio de Brasil y Argentina (Años 70-90):** Figuras como Pelé y Maradona brillaron con luz propia.</li>
+                    <li>**Fútbol Moderno (Siglo XXI):** Énfasis en la preparación física, la táctica y la tecnología (VAR).</li>
+                </ul>
+            </section>
+
+            <section id="campo-juego" class="content-section">
+                <h2>Reglas y Juego - El Campo de Juego</h2>
+                <p>El fútbol se juega en un campo rectangular de césped natural o artificial. Las dimensiones varían, pero para partidos internacionales, la longitud debe estar entre 100 y 110 metros, y el ancho entre 64 y 75 metros. Cuenta con dos porterías en los extremos, áreas de penal, áreas de meta y un círculo central.</p>
+            </section>
+            <section id="balon" class="content-section">
+                <h2>Reglas y Juego - El Balón</h2>
+                <p>El balón de fútbol debe ser esférico, de cuero u otro material adecuado, con una circunferencia de entre 68 y 70 cm y un peso de entre 410 y 450 gramos al comienzo del partido. Su presión debe estar entre 0.6 y 1.1 atmósferas.</p>
+            </section>
+            <section id="jugadores" class="content-section">
+                <h2>Reglas y Juego - Jugadores y Posiciones</h2>
+                <p>Cada equipo está formado por 11 jugadores: un **portero (arquero)**, cuya función es evitar que el balón entre en su portería, y diez **jugadores de campo**. Estos últimos se dividen generalmente en:</p>
+                <ul>
+                    <li>**Defensas:** Encargados de la contención y la protección de la portería.</li>
+                    <li>**Centrocampistas (Mediocampistas):** Enlace entre la defensa y el ataque, encargados de la creación y la recuperación de balón.</li>
+                    <li>**Delanteros:** Su principal objetivo es marcar goles.</li>
+                </ul>
+                <p>Se permiten un número limitado de **sustituciones** durante el partido.</p>
+            </section>
+            <section id="duracion" class="content-section">
+                <h2>Reglas y Juego - Duración del Partido</h2>
+                <p>Un partido de fútbol consta de dos tiempos de **45 minutos** cada uno, con un intermedio de **15 minutos**. Al final de cada tiempo, el árbitro puede añadir tiempo adicional (tiempo de descuento) para compensar interrupciones por lesiones, sustituciones, etc. En partidos eliminatorios, si hay empate, se pueden jugar dos tiempos extra de 15 minutos y, si persiste el empate, una tanda de penaltis.</p>
+            </section>
+            <section id="faltas-penalties" class="content-section">
+                <h2>Reglas y Juego - Faltas y Penaltis</h2>
+                <p>Una **falta** ocurre cuando un jugador comete una infracción al reglamento, como empujar, zancadillear o tocar el balón con la mano intencionadamente (excepto el portero en su área). Las faltas pueden resultar en un tiro libre directo o indirecto, o en un penalti si la falta se comete dentro del área de penal. Las infracciones más graves pueden conllevar tarjetas amarillas (amonestación) o rojas (expulsión).</p>
+            </section>
+            <section id="saques" class="content-section">
+                <h2>Reglas y Juego - Saques y Corners</h2>
+                <p>Existen diversas formas de reiniciar el juego:</p>
+                <ul>
+                    <li>**Saque de banda:** Cuando el balón sale por las líneas laterales, se reinicia con un saque de banda.</li>
+                    <li>**Saque de meta (saque de puerta):** Cuando el balón sale por la línea de fondo impulsado por un atacante, se reinicia desde la portería.</li>
+                    <li>**Saque de esquina (córner):** Cuando el balón sale por la línea de fondo impulsado por un defensor, se reinicia desde la esquina del campo.</li>
+                </ul>
+            </section>
+            <section id="fuera-juego" class="content-section">
+                <h2>Reglas y Juego - Fuera de Juego (Offside)</h2>
+                <p>La regla del **fuera de juego** es una de las más complejas. Un jugador está en posición de fuera de juego si está más cerca de la línea de meta contraria que el balón y el penúltimo adversario en el momento en que se le pasa el balón. Solo se sanciona si el jugador en fuera de juego interviene activamente en la jugada, interfiere con un adversario o gana ventaja de esa posición. Existen excepciones para los saques de banda, saques de meta y corners.</p>
+            </section>
+
+            <section id="mundiales" class="content-section">
+                <h2>Competiciones - Copa Mundial de la FIFA</h2>
+                <p>La **Copa Mundial de la FIFA** es el torneo de fútbol más prestigioso del mundo. Se celebra cada cuatro años y reúne a las mejores selecciones nacionales de las seis confederaciones continentales. Es el evento deportivo de una sola disciplina más visto del planeta, generando una pasión inigualable.</p>
+            </section>
+            <section id="ligas-nacionales" class="content-section">
+                <h2>Competiciones - Ligas Nacionales</h2>
+                <p>Las ligas nacionales son el corazón del fútbol de clubes. Las más famosas incluyen:</p>
+                <ul>
+                    <li>**LaLiga (España):** Famosa por clubes como Real Madrid y FC Barcelona.</li>
+                    <li>**Premier League (Inglaterra):** Considerada una de las ligas más competitivas y con mayor audiencia.</li>
+                    <li>**Serie A (Italia):** Conocida por su fútbol táctico y defensivo históricamente.</li>
+                    <li>**Bundesliga (Alemania):** Caracterizada por la alta asistencia a estadios y el fútbol ofensivo.</li>
+                    <li>**Ligue 1 (Francia):** Con el PSG como su gran dominador reciente.</li>
+                    <li>**Campeonato Brasileño (Brasil):** Una de las ligas más talentosas de Sudamérica.</li>
+                    <li>**Liga MX (México):** La liga de fútbol más seguida en Norteamérica.</li>
+                </ul>
+            </section>
+            <section id="copas-continentales" class="content-section">
+                <h2>Competiciones - Copas Continentales de Clubes</h2>
+                <p>Además de las ligas, los clubes compiten en torneos continentales que coronan al mejor equipo de cada confederación. Las más importantes son:</p>
+                <ul>
+                    <li>**UEFA Champions League (Europa):** El torneo de clubes más prestigioso del mundo.</li>
+                    <li>**Copa Libertadores de América (Sudamérica):** Equivalente a la Champions en Sudamérica, muy intensa y pasional.</li>
+                    <li>**CAF Champions League (África).**</li>
+                    <li>**AFC Champions League (Asia).**</li>
+                    <li>**CONCACAF Champions Cup (Norte, Centroamérica y Caribe).**</li>
+                    <li>**OFC Champions League (Oceanía).**</li>
+                </ul>
+            </section>
+            <section id="futbol-femenino" class="content-section">
+                <h2>Competiciones - Fútbol Femenino</h2>
+                <p>El fútbol femenino ha experimentado un crecimiento exponencial en popularidad y nivel en las últimas décadas. La **Copa Mundial Femenina de la FIFA** es su torneo más importante. Ligas como la NWSL (EE. UU.), la FA WSL (Inglaterra) y la Liga F (España) son ejemplos del auge de este deporte.</p>
+            </section>
+            <section id="futbol-base" class="content-section">
+                <h2>Competiciones - Fútbol Base y Amater</h2>
+                <p>El fútbol no es solo profesional. Millones de personas en todo el mundo disfrutan del fútbol a nivel **amateur** y de **fútbol base** (juvenil e infantil). Estas categorías son fundamentales para el desarrollo de talentos y para inculcar los valores del deporte desde edades tempranas.</p>
+            </section>
+
+            <section id="jugadores-iconicos" class="content-section">
+                <h2>Figuras Clave - Jugadores Icónicos</h2>
+                <p>El fútbol ha producido innumerables leyendas que han trascendido el deporte:</p>
+                <ul>
+                    <li>**Pelé (Brasil):** Considerado por muchos el mejor de todos los tiempos, tricampeón mundial.</li>
+                    <li>**Diego Maradona (Argentina):** Genio indomable, campeón mundial en 1986.</li>
+                    <li>**Johan Cruyff (Países Bajos):** Exponente del "Fútbol Total", influyente como jugador y entrenador.</li>
+                    <li>**Franz Beckenbauer (Alemania):** "Der Kaiser", campeón mundial como jugador y entrenador.</li>
+                    <li>**Alfredo Di Stéfano (Argentina/España):** Leyenda del Real Madrid.</li>
+                    <li>**Cristiano Ronaldo (Portugal):** Uno de los máximos goleadores de la historia y múltiples Balones de Oro.</li>
+                    <li>**Lionel Messi (Argentina):** Siete veces Balón de Oro, campeón mundial en 2022, considerado por muchos el mejor de la era moderna.</li>
+                </ul>
+            </section>
+            <section id="entrenadores" class="content-section">
+                <h2>Figuras Clave - Entrenadores Legendarios</h2>
+                <p>Los entrenadores son la mente maestra detrás de los equipos. Algunos de los más influyentes incluyen:</p>
+                <ul>
+                    <li>**Rinus Michels:** Padre del Fútbol Total.</li>
+                    <li>**Arrigo Sacchi:** Revolucionó el fútbol italiano con su presión alta.</li>
+                    <li>**Sir Alex Ferguson:** Múltiple ganador con el Manchester United.</li>
+                    <li>**Pep Guardiola:** Conocido por su estilo de juego de posesión y alta presión.</li>
+                    <li>**Carlo Ancelotti:** El único en ganar las 5 grandes ligas y 5 Champions League.</li>
+                    <li>**José Mourinho:** El "Special One", conocido por su pragmatismo y títulos.</li>
+                </ul>
+            </section>
+            <section id="arbitros" class="content-section">
+                <h2>Figuras Clave - Árbitros y el VAR</h2>
+                <p>El **árbitro** es la máxima autoridad en el campo, asegurando el cumplimiento de las reglas. Cuenta con la ayuda de asistentes de línea y un cuarto árbitro. Recientemente, el **VAR (Video Assistant Referee)** se ha implementado para ayudar a corregir errores claros y obvios en jugadas clave como goles, penaltis, tarjetas rojas directas e identificación de jugadores.</p>
+            </section>
+
+            <section id="aficionados" class="content-section">
+                <h2>Cultura y Pasión - Los Aficionados</h2>
+                <p>Los aficionados son el alma del fútbol. Su pasión se manifiesta en los estadios llenos, los cánticos ensordecedores, las coreografías y la lealtad incondicional a sus equipos. Crean una atmósfera única que hace del fútbol una experiencia inolvidable. Las **barras bravas** o **ultras** son grupos organizados de aficionados que, aunque a veces controvertidos, son sinónimo de fervor y apoyo incondicional.</p>
+            </section>
+            <section id="derbis" class="content-section">
+                <h2>Cultura y Pasión - Derbis y Rivalidades</h2>
+                <p>Las rivalidades son una parte fundamental del fútbol, creando partidos cargados de emoción y tensión. Ejemplos famosos incluyen:</p>
+                <ul>
+                    <li>**El Clásico (Real Madrid vs. FC Barcelona).**</li>
+                    <li>**Superclásico (Boca Juniors vs. River Plate).**</li>
+                    <li>**Derby della Madonnina (Inter de Milán vs. AC Milán).**</li>
+                    <li>**The Old Firm (Celtic vs. Rangers).**</li>
+                    <li>**Manchester Derby (Manchester United vs. Manchester City).**</li>
+                </ul>
+            </section>
+            <section id="canciones" class="content-section">
+                <h2>Cultura y Pasión - Cánticos y Celebraciones</h2>
+                <p>Los cánticos de los aficionados, las celebraciones de los goles (desde los bailes coreografiados hasta los abrazos emocionados), y la iconografía de los clubes (escudos, camisetas, banderas) son elementos esenciales de la cultura futbolística. Cada gol es una explosión de alegría colectiva.</p>
+            </section>
+            <section id="impacto-social" class="content-section">
+                <h2>Cultura y Pasión - Impacto Social</h2>
+                <p>El fútbol trasciende el mero deporte; es un fenómeno social que une a personas de diferentes orígenes, culturas y clases sociales. Puede ser una herramienta poderosa para la integración, la educación y el desarrollo comunitario. Los éxitos deportivos pueden generar un fuerte sentido de identidad nacional y orgullo.</p>
+            </section>
+
+            <section id="sistemas-juego" class="content-section">
+                <h2>Tácticas y Estrategias - Sistemas de Juego</h2>
+                <p>Los sistemas de juego definen la disposición de los jugadores en el campo. Algunos de los más comunes incluyen:</p>
+                <ul>
+                    <li>**4-4-2:** Cuatro defensas, cuatro mediocampistas, dos delanteros. Equilibrado.</li>
+                    <li>**4-3-3:** Cuatro defensas, tres mediocampistas, tres delanteros. Ofensivo, con extremos abiertos.</li>
+                    <li>**4-2-3-1:** Cuatro defensas, dos mediocampistas de contención, tres mediocampistas ofensivos, un delantero. Versátil.</li>
+                    <li>**3-5-2 (o 5-3-2):** Tres centrales, carrileros que suben y bajan, cinco mediocampistas, dos delanteros. Énfasis en la defensa con amplitud ofensiva.</li>
+                </ul>
+                <p>Cada sistema tiene sus fortalezas y debilidades, y la elección depende de los jugadores disponibles y la filosofía del entrenador.</p>
+            </section>
+            <section id="presion" class="content-section">
+                <h2>Tácticas y Estrategias - Presión y Bloqueo</h2>
+                <p>La **presión** es una táctica defensiva donde uno o más jugadores persiguen al poseedor del balón para recuperar la posesión. Puede ser alta (cerca de la portería rival) o media (en el centro del campo).</p>
+                <p>El **bloqueo** o repliegue defensivo implica que los jugadores se organizan para cerrar espacios y líneas de pase, forzando al rival a jugar en zonas menos peligrosas o a perder el balón.</p>
+            </section>
+            <section id="contraataque" class="content-section">
+                <h2>Tácticas y Estrategias - Contraataque</h2>
+                <p>El **contraataque** es una estrategia ofensiva que busca aprovechar los espacios que deja el equipo rival cuando ataca. Se basa en una recuperación rápida del balón y una transición veloz de defensa a ataque, buscando la portería contraria con pocos toques y en superioridad numérica.</p>
+            </section>
+            <section id="futbol-total" class="content-section">
+                <h2>Tácticas y Estrategias - Fútbol Total</h2>
+                <p>El concepto de **Fútbol Total**, popularizado por la selección holandesa en los años 70, implica que cualquier jugador de campo puede asumir el rol de otro jugador, lo que permite una gran fluidez y flexibilidad táctica. Requiere una excelente comprensión del juego, gran condición física y versatilidad de los jugadores.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Todo sobre el Fútbol. Información actualizada. ¡El fútbol es pasión!</p>
+        <p>Todos los derechos a: Andres Carpio</p>
+    </footer>
+
+
+</body>
+</html>
